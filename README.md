@@ -1,8 +1,19 @@
-# Noryx
+# Noryx — E-Commerce Operations Platform
+
+**[Open the live demo](https://commerce-operations-platform.onrender.com)** · [Deployment guide](docs/DEPLOYMENT.md) · [Architecture](docs/ARCHITECTURE.md)
 
 Full-stack e-commerce operations platform: a customer storefront and an internal admin console, backed by a REST API and PostgreSQL.
 
 Noryx is a portfolio application that models how a retail operations team would run catalogue, inventory, orders, promotions, and reporting in one product. It is a demonstration storefront. It does not collect payment and is not a live shop.
+
+## Try the live demo
+
+1. Open the [Noryx storefront](https://commerce-operations-platform.onrender.com) and browse the product catalogue.
+2. Try search, category filters, sorting and product details.
+3. Register a customer account to try the cart and demo checkout. Use fictional shipping details.
+4. Open your order history to inspect the resulting order.
+
+Checkout creates demonstration orders without collecting payment. The admin console requires an authorised administrator account; public registration creates a customer account.
 
 ## Purpose
 
@@ -261,11 +272,15 @@ Demo checkout creates `PENDING` orders with free standard shipping. No payment g
 
 ## Deployment
 
-**Live demo:** https://commerce-operations-platform.onrender.com
+**[Live demo — Noryx](https://commerce-operations-platform.onrender.com)**
 
 Noryx is deployed as a single Render web service serving both the Express API and React/Vite production build, backed by Neon PostgreSQL. Production migrations, process and database health checks, seeded catalogue data, customer registration/login, cart and checkout, order persistence, JSON API fallback behaviour, and admin order access have been verified.
 
 Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## More portfolio work
+
+[PES Footscray — live interactive demo](https://pesfootscray-portfolio.onrender.com): a hospital entertainment interface adapted for browser use, with sample interactions and simulated TV controls.
 
 ## Licence
 
