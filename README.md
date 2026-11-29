@@ -120,9 +120,9 @@ docs/                   Architecture, API, database, screenshot notes
 .github/workflows/      CI
 ```
 
-## Screenshots
+## Explore the interface
 
-Portfolio screenshots are not in the repository yet. Capture them locally using [docs/screenshots/README.md](docs/screenshots/README.md), then add the PNG files beside that guide.
+The fastest way to review the project is through the **[live Noryx demo](https://commerce-operations-platform.onrender.com)**. The storefront, authentication flow, cart, checkout, order history, and operations interface are available there for portfolio review.
 
 ## Local setup
 
