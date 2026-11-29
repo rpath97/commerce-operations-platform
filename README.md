@@ -127,11 +127,11 @@ The fastest way to review the project is through the **[live Noryx demo](https:/
 ### Visual preview
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rpath97/ryan-pathirana-portfolio/main/mainfiles/assets/images/noryx-cover.webp" alt="Noryx e-commerce operations platform" width="720">
+  <img src="docs/screenshots/noryx-cover.webp" alt="Noryx e-commerce operations platform" width="720">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rpath97/ryan-pathirana-portfolio/main/mainfiles/assets/images/noryx-storefront.png" alt="Noryx storefront" width="720">
+  <img src="docs/screenshots/noryx-storefront.png" alt="Noryx storefront" width="720">
 </p>
 
 For the complete experience, open the live demo and walk through catalogue browsing, account registration, cart, demo checkout, order history, and the operations workflows described below.
