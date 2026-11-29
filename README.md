@@ -124,6 +124,18 @@ docs/                   Architecture, API, database, screenshot notes
 
 The fastest way to review the project is through the **[live Noryx demo](https://commerce-operations-platform.onrender.com)**. The storefront, authentication flow, cart, checkout, order history, and operations interface are available there for portfolio review.
 
+### Visual preview
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rpath97/ryan-pathirana-portfolio/main/mainfiles/assets/images/noryx-cover.webp" alt="Noryx e-commerce operations platform" width="720">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rpath97/ryan-pathirana-portfolio/main/mainfiles/assets/images/noryx-storefront.png" alt="Noryx storefront" width="720">
+</p>
+
+For the complete experience, open the live demo and walk through catalogue browsing, account registration, cart, demo checkout, order history, and the operations workflows described below.
+
 ## Local setup
 
 ### Prerequisites
