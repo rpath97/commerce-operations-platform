@@ -1,171 +1,200 @@
 # Noryx — E-Commerce Operations Platform
 
-**[Open the live demo](https://commerce-operations-platform.onrender.com)** · [Deployment guide](docs/DEPLOYMENT.md) · [Architecture](docs/ARCHITECTURE.md)
+[![CI](https://github.com/rpath97/commerce-operations-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/rpath97/commerce-operations-platform/actions/workflows/ci.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-Full--Stack-informational)
+![React](https://img.shields.io/badge/Frontend-React-informational)
+![Node.js](https://img.shields.io/badge/Backend-Node.js-informational)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-informational)
 
-Full-stack e-commerce operations platform: a customer storefront and an internal admin console, backed by a REST API and PostgreSQL.
+**Full-stack commerce platform combining a customer storefront with an operations/admin console for catalogue, inventory, orders, promotions and analytics.**
 
-Noryx is a portfolio application that models how a retail operations team would run catalogue, inventory, orders, promotions, and reporting in one product. It is a demonstration storefront. It does not collect payment and is not a live shop.
+**[Live Demo](https://commerce-operations-platform.onrender.com)** · [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Database](docs/DATABASE.md) · [Deployment](docs/DEPLOYMENT.md)
 
-## Try the live demo
+<p align="center">
+  <img src="docs/screenshots/noryx-cover.webp" alt="Noryx e-commerce operations platform" width="820">
+</p>
 
-1. Open the [Noryx storefront](https://commerce-operations-platform.onrender.com) and browse the product catalogue.
-2. Try search, category filters, sorting and product details.
-3. Register a customer account to try the cart and demo checkout. Use fictional shipping details.
-4. Open your order history to inspect the resulting order.
+## At a glance
 
-Checkout creates demonstration orders without collecting payment. The admin console requires an authorised administrator account; public registration creates a customer account.
+| Area | Implementation |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, React Router, Recharts |
+| Backend | Node.js, Express, TypeScript, Zod |
+| Data | PostgreSQL, Prisma ORM |
+| Authentication | bcrypt + JWT in HTTP-only cookies |
+| Testing | Vitest + Supertest |
+| CI/CD | GitHub Actions |
+| Deployment | Render + Neon PostgreSQL |
+| API coverage | **282 API tests across 18 files** |
 
-## Purpose
+Noryx models the two sides of an e-commerce product in one codebase: a customer-facing shopping experience and the internal operational tools needed to manage it.
 
-Retail operations work spans two audiences: customers who browse and place orders, and staff who keep stock, fulfilment, and discounts accurate.
+> **Portfolio demo:** checkout creates demonstration orders only. No real payment gateway is connected and no payment is collected.
 
-Noryx keeps those concerns in one codebase:
-
-- Customers register, browse the catalogue, manage a cart, check out, and track orders.
-- Administrators manage products, categories, inventory movements, order status, promotions, and operational analytics.
-
-Money is stored as decimal values, not floating-point. Order lines snapshot product name, SKU, and unit price so history stays accurate after catalogue changes. Order totals are **operational order value**, not collected revenue.
-
-## Key features
+## Product preview
 
 ### Customer storefront
 
-- Registration, login, and logout
-- HTTP-only cookie sessions
-- Catalogue, categories, search, filters, sort, and pagination
+<p align="center">
+  <img src="docs/screenshots/noryx-storefront.png" alt="Noryx customer storefront" width="820">
+</p>
+
+The public experience includes catalogue browsing, product details, search, filters, sorting, account registration, cart, saved addresses, demo checkout and order history.
+
+### Operations platform
+
+The role-protected admin experience supports:
+
+- Operations dashboard
+- Product and category management
+- Inventory receiving and adjustments
+- Inventory movement history and stock thresholds
+- Cross-customer order management
+- Controlled order status transitions
+- Promotion management
+- Operational analytics and reporting
+
+The live application contains the working admin routes and workflows; public registration intentionally creates customer accounts only.
+
+## Engineering highlights
+
+- **Full-stack TypeScript architecture** across React and Express
+- **PostgreSQL + Prisma** schema, migrations and relational data modelling
+- **Controller/service separation** with Zod request validation
+- **Serializable checkout transactions** with conditional stock decrements
+- **Append-only inventory movement ledger**
+- **Server-side promotion recalculation** so the UI is never trusted for discount math
+- **Order-line snapshots** preserve product name, SKU and unit price historically
+- **HTTP-only cookie authentication** with database-authoritative roles
+- **Role-based access control** for customer and administrator workflows
+- **Automated API testing and CI/CD**
+- **Single production service** serving both the API and built React client
+
+## Customer functionality
+
+- Registration, login and logout
+- Catalogue, categories, search, filters, sorting and pagination
 - Product detail pages
 - Authenticated cart with stock-aware quantity updates
 - Saved shipping addresses
-- Checkout with optional promotion code
+- Checkout with optional promotion codes
 - Order history and order detail
-- Responsive layout
+- Responsive interface
 
-### Admin / operations
+## Admin / operations functionality
 
-- Role-protected admin console (`ADMIN` only)
-- Operations overview (customers, products, orders, low stock)
-- Product and category management, including archive/restore
-- Cross-customer order list, detail, and controlled status transitions
-- Inventory receiving, adjustments, thresholds, and movement history
+- Role-protected admin console
+- Operations overview for customers, products, orders and low stock
+- Product and category create/update/archive/restore
+- Order list, detail and controlled status transitions
+- Inventory receiving, adjustments, thresholds and movement history
 - Promotion create/edit/enable/disable
-- Operational analytics (order activity, status, order value, customers, top products, inventory snapshot)
+- Analytics for order activity, order value, customers, top products and inventory
 
-### Technical highlights
+## Security and reliability
 
-- npm workspaces: React client and Express API
-- Prisma schema and migrations against PostgreSQL
-- Controller/service separation and Zod request validation
-- Serializable checkout transactions with conditional stock decrements
-- Append-only inventory movement ledger
-- Server-side promotion recalculation (the UI is never trusted for discount math)
-- Recharts on the analytics page, with labels so colour is not the only cue
-- Production deployment: one Express process serves `/api` and the Vite `client/dist` build on Render, backed by Neon PostgreSQL
+- Password hashing with bcrypt
+- JWT stored in an HTTP-only cookie
+- SameSite=Lax sessions and Secure cookies in production
+- Database role is authoritative; token claims cannot elevate a user
+- Helmet security headers
+- 100 KB JSON body limit
+- Login and registration rate limiting
+- CORS restricted to the configured client origin
+- Trusted-origin checks on unsafe methods when Origin is present
+- Authorization and JWT failure cases covered by automated tests
 
-### Security highlights
+This is defence-in-depth for a portfolio application, not a claim of complete production security.
 
-- Passwords hashed with bcrypt
-- JWT in an HTTP-only `SameSite=Lax` cookie (`Secure` in production)
-- Database role is authoritative; a token claim cannot upgrade a customer
-- Helmet headers, 100kb JSON body limit, malformed/oversized body handling
-- Login and registration rate limits
-- CORS limited to one configured client origin
-- Trusted-origin check on unsafe methods when `Origin` is present
-- 282 API tests across 18 files, including authorization and JWT failure cases
+## Testing and CI
 
-This is defence-in-depth for a portfolio application, not a claim of production-grade or complete security.
+The API test suite contains **282 tests across 18 files**, covering areas including:
 
-### Testing and CI
+- Authentication and authorization
+- Catalogue and categories
+- Cart behaviour
+- Orders and checkout
+- Inventory
+- Promotions
+- Analytics
+- HTTP and authentication security
+- Database and application health
 
-- Vitest + Supertest for the API
-- Tests run serially against PostgreSQL
-- GitHub Actions: Node 20, PostgreSQL service, Prisma migrate deploy, `npm test`, `npm run build`, client lint
-
-Production dependencies currently report **0** vulnerabilities with `npm audit --omit=dev`. Prisma CLI (dev) advisories may still appear in a full `npm audit`.
-
-## Technology stack
-
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React, TypeScript, Vite, Tailwind CSS, React Router, Axios, Recharts |
-| Backend | Node.js, Express, TypeScript, Zod, bcrypt, JWT, Helmet, express-rate-limit |
-| Data | PostgreSQL, Prisma ORM |
-| Testing / CI | Vitest, Supertest, GitHub Actions |
+GitHub Actions runs with Node.js 20 and PostgreSQL, then applies Prisma migrations, executes the test suite, builds the application and runs frontend lint checks.
 
 ## Architecture
 
-```
-Browser (React storefront + admin)
-        |
-        |  JSON over HTTP, credentialed cookie
-        v
-Express API  (/api)
-        |
-        v
-PostgreSQL (Prisma)
+```text
+Browser
+  |
+  | React + TypeScript
+  | credentialed JSON requests
+  v
+Express REST API (/api)
+  |
+  | Prisma ORM
+  v
+PostgreSQL
 ```
 
-The client talks only to `/api`. In development, Vite proxies that path to the API. Sessions are cookies, not tokens in `localStorage`.
+The client communicates through /api. In development, Vite proxies API requests to Express. In production, one Express process serves both the REST API and the Vite production build.
 
-Longer notes: [Architecture](docs/ARCHITECTURE.md), [Database](docs/DATABASE.md), [API](docs/API.md).
+Sessions use cookies rather than tokens stored in localStorage.
+
+More detail: [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md)
 
 ## Project structure
 
-```
+```text
 client/                 React + Vite storefront and admin UI
 server/
-  src/                  Express routes, controllers, services, middleware
-  prisma/               Schema, migrations, seed
+  src/                  Routes, controllers, services and middleware
+  prisma/               Schema, migrations and seed
   tests/                API tests
-docs/                   Architecture, API, database, screenshot notes
+docs/                   Architecture, API, database and deployment docs
 .github/workflows/      CI
 ```
 
-## Explore the interface
+## Try the live demo
 
-The fastest way to review the project is through the **[live Noryx demo](https://commerce-operations-platform.onrender.com)**. The storefront, authentication flow, cart, checkout, order history, and operations interface are available there for portfolio review.
+1. Open **[Noryx](https://commerce-operations-platform.onrender.com)**.
+2. Browse the catalogue and try search, filtering and sorting.
+3. Register a customer account.
+4. Add products to the cart and complete the demo checkout using fictional shipping details.
+5. Open order history to inspect the created order.
 
-### Visual preview
-
-<p align="center">
-  <img src="docs/screenshots/noryx-cover.webp" alt="Noryx e-commerce operations platform" width="720">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/noryx-storefront.png" alt="Noryx storefront" width="720">
-</p>
-
-For the complete experience, open the live demo and walk through catalogue browsing, account registration, cart, demo checkout, order history, and the operations workflows described below.
+The admin console requires an authorised administrator account, so public registration cannot grant admin access.
 
 ## Local setup
 
 ### Prerequisites
 
-- Node.js 20 or later
-- npm 10 or later
-- PostgreSQL 14 or later
+- Node.js 20+
+- npm 10+
+- PostgreSQL 14+
 
-Create a database named `commerceops`:
+Create a local database:
 
 ```sql
 CREATE DATABASE commerceops;
 ```
 
-### Install
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### Environment files
+Create environment files:
 
 ```bash
 cp client/.env.example client/.env
 cp server/.env.example server/.env
 ```
 
-Edit `server/.env` with **your** local values. Placeholders only:
+Example server configuration:
 
-```
+```env
 NODE_ENV=development
 PORT=3001
 CLIENT_ORIGIN=http://localhost:5173
@@ -173,17 +202,9 @@ DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/commerceops?schema=publi
 JWT_SECRET="replace-with-a-long-random-secret-at-least-32-characters"
 ```
 
-`JWT_SECRET` must be at least 32 characters. Do not commit `server/.env` or any real credentials.
+Do not commit real credentials or environment files.
 
-`client/.env` can keep:
-
-```
-VITE_API_URL=/api
-```
-
-### Database migrations and seed
-
-From the repository root:
+Prepare the database:
 
 ```bash
 npm run prisma:generate
@@ -191,109 +212,76 @@ npm run prisma:migrate
 npm run db:seed
 ```
 
-Seed inserts sample categories and products with inventory. It does not create user accounts.
-
-Optional: `npm run prisma:studio` to inspect data.
-
-To use the admin UI locally, register a customer, then set that user's `role` to `ADMIN` in Prisma Studio. Do not commit credentials.
-
-### Run locally
+Run the application:
 
 ```bash
 npm run dev
 ```
 
-- Client: [http://localhost:5173](http://localhost:5173)
-- API health: [http://localhost:3001/api/health](http://localhost:3001/api/health)
-- Database health: [http://localhost:3001/api/health/database](http://localhost:3001/api/health/database)
+- Client: http://localhost:5173
+- API health: http://localhost:3001/api/health
+- Database health: http://localhost:3001/api/health/database
 
-### npm commands
+## Useful commands
 
-| Command | Description |
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | Client and API together |
-| `npm run dev:client` | Vite only |
-| `npm run dev:server` | API with live reload |
-| `npm run build` | Production build for both workspaces |
-| `npm test` | API tests (282 tests, 18 files) |
-| `npm run lint -w client` | Client lint (oxlint) |
-| `npm start` | Compiled server (`server/dist`); production also serves `client/dist` |
-| `npm run prisma:generate` | Generate Prisma Client |
-| `npm run prisma:migrate` | Apply migrations (development: `prisma migrate dev`) |
-| `npm run prisma:migrate:deploy` | Apply migrations (production: `prisma migrate deploy`) |
-| `npm run prisma:studio` | Prisma Studio |
-| `npm run db:seed` | Seed catalogue sample data |
+| npm run dev | Run client and API |
+| npm run build | Production build |
+| npm test | Run API test suite |
+| npm run lint -w client | Frontend lint |
+| npm run prisma:generate | Generate Prisma Client |
+| npm run prisma:migrate | Apply development migrations |
+| npm run prisma:migrate:deploy | Apply production migrations |
+| npm run prisma:studio | Open Prisma Studio |
+| npm run db:seed | Seed sample catalogue data |
 
 ## API overview
 
-All routes are under `/api`. Details: [docs/API.md](docs/API.md).
+All routes are under /api.
 
-| Area | Auth | Notes |
-| --- | --- | --- |
-| Health | Public | Process and database checks |
-| Auth | Mixed | Register/login/logout public; `/me` authenticated |
-| Catalogue | Public | Active products only |
-| Cart, addresses, orders | Authenticated | Ownership from the session, not the body |
-| Promotion preview | Authenticated | `POST /api/promotions/validate` |
-| Admin | `ADMIN` | Dashboard, catalogue, inventory, orders, promotions, analytics |
-
-Guest calls to admin routes return `401`. Authenticated customers receive `403`.
-
-## User roles
-
-| Role | How it is created | Access |
-| --- | --- | --- |
-| `CUSTOMER` | Public registration (always) | Storefront account, cart, checkout, own orders |
-| `ADMIN` | Manual role change in the database | All customer access plus `/admin` and `/api/admin` |
-
-Authorization uses the **current database role**. A forged JWT `role` claim cannot grant admin access.
-
-## Known limitations / current scope
-
-Not in this project:
-
-- Real payments (Stripe or otherwise)
-- Email verification, password reset, MFA, or OAuth
-- Tax calculation, paid shipping, or gift cards
-- Product- or category-specific promotions, stacking, or usage caps
-- Suppliers, purchase orders, or multi-location inventory
-- Cost accounting or inventory valuation
-- User administration UI (admin role is assigned in the database)
-
-Demo checkout creates `PENDING` orders with free standard shipping. No payment gateway is connected. Analytics order value is operational, not revenue.
-
-## Development status
-
-| Phase | Status |
+| Area | Access |
 | --- | --- |
-| 1 Foundation | Complete |
-| 2 PostgreSQL / Prisma | Complete |
-| 3 Authentication / RBAC | Complete |
-| 4 Catalogue API | Complete |
-| 5 Storefront UI | Complete |
-| 6 Search / filters | Complete |
-| 7 Cart | Complete |
-| 8 Checkout / orders | Complete |
-| 9 Admin dashboard | Complete |
-| 10 Inventory | Complete |
-| 11 Promotions | Complete |
-| 12 Analytics | Complete |
-| 13 Testing and security hardening | Complete |
-| 14 Portfolio polish | Complete |
-| 15 Production deployment | Complete |
+| Health | Public |
+| Register / login / logout | Public |
+| Catalogue | Public |
+| Cart, addresses and orders | Authenticated customer |
+| Promotion validation | Authenticated customer |
+| Admin operations | ADMIN |
+
+Guest access to admin routes returns 401; authenticated customers without the admin role receive 403.
+
+## Current scope
+
+Deliberately outside the current portfolio scope:
+
+- Real payments
+- Email verification and password reset
+- MFA or OAuth
+- Tax calculation
+- Paid shipping
+- Gift cards
+- Promotion stacking and usage caps
+- Suppliers and purchase orders
+- Multi-location inventory
+- Cost accounting / inventory valuation
+- User administration UI
 
 ## Deployment
 
-**[Live demo — Noryx](https://commerce-operations-platform.onrender.com)**
+**[Open the live Noryx deployment](https://commerce-operations-platform.onrender.com)**
 
-Noryx is deployed as a single Render web service serving both the Express API and React/Vite production build, backed by Neon PostgreSQL. Production migrations, process and database health checks, seeded catalogue data, customer registration/login, cart and checkout, order persistence, JSON API fallback behaviour, and admin order access have been verified.
+The production app runs as a Render web service serving both the Express API and React/Vite build, backed by Neon PostgreSQL.
 
-Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for deployment details.
 
-## More portfolio work
+## Author
 
-[PES Footscray — live interactive demo](https://pesfootscray-portfolio.onrender.com): a hospital entertainment interface adapted for browser use, with sample interactions and simulated TV controls.
+**Ryan Pathirana**  
+Software Engineer · Melbourne, Australia
+
+[GitHub](https://github.com/rpath97) · [LinkedIn](https://linkedin.com/in/ryanpathirana) · [Portfolio](https://rpath97.github.io/ryan-pathirana-portfolio/)
 
 ## Licence
 
-Private project for portfolio and interview discussion.
+Portfolio project for demonstration, technical review and interview discussion.
